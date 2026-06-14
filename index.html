@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Face Greeter Prototype</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://justadudewhohacks.github.io" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Prototype 01</p>
+        <h1>Face Greeter</h1>
+        <p class="intro">
+          A browser-based demo that detects a face, learns who you are, and
+          responds with spoken greetings.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="camera-card">
+          <div class="video-frame">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+          </div>
+
+          <div class="status-bar">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Waiting to load models...</span>
+          </div>
+        </div>
+
+        <aside class="control-card">
+          <div class="control-group">
+            <label for="personName">Name</label>
+            <input id="personName" type="text" placeholder="e.g. Ahmad" />
+          </div>
+
+          <div class="actions">
+            <button id="startButton">Start Camera</button>
+            <button id="captureButton" class="secondary">Enroll Face</button>
+            <button id="clearButton" class="ghost">Clear Saved Faces</button>
+          </div>
+
+          <label class="toggle">
+            <input id="voiceToggle" type="checkbox" checked />
+            <span>Enable spoken greetings</span>
+          </label>
+
+          <div class="known-faces">
+            <div class="section-head">
+              <h2>Known Faces</h2>
+              <span id="faceCount">0 saved</span>
+            </div>
+            <ul id="faceList"></ul>
+          </div>
+
+          <div class="event-log">
+            <div class="section-head">
+              <h2>Activity</h2>
+            </div>
+            <ul id="logList"></ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
