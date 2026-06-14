@@ -16,6 +16,9 @@ const startButton = document.getElementById("startButton");
 const captureButton = document.getElementById("captureButton");
 const clearButton = document.getElementById("clearButton");
 const voiceToggle = document.getElementById("voiceToggle");
+const robotCharacter = document.getElementById("robotCharacter");
+const robotSpeech = document.getElementById("robotSpeech");
+const robotTitle = document.getElementById("robotTitle");
 
 const state = {
   stream: null,
@@ -26,11 +29,25 @@ const state = {
   lastSpokenLabel: null,
   lastDetectionAt: 0,
   loopHandle: null,
+  greetingAnimationHandle: null,
 };
 
 function setStatus(message, ready = false) {
   statusText.textContent = message;
   statusDot.classList.toggle("ready", ready);
+}
+
+function setRobotMood(message, mode = "idle", title = "Robo Host") {
+  robotSpeech.textContent = message;
+  robotTitle.textContent = title;
+  robotCharacter.classList.toggle("greeting", mode === "greeting");
+
+  if (mode !== "greeting") return;
+
+  window.clearTimeout(state.greetingAnimationHandle);
+  state.greetingAnimationHandle = window.setTimeout(() => {
+    robotCharacter.classList.remove("greeting");
+  }, 3200);
 }
 
 function logEvent(message) {
@@ -116,6 +133,7 @@ async function loadModels() {
 
   state.isModelReady = true;
   setStatus("Models are ready. Start the camera to begin.", true);
+  setRobotMood("My vision models are loaded. Start the camera and I will watch for visitors.");
   logEvent("Face detection and recognition models loaded.");
 }
 
@@ -135,11 +153,13 @@ async function startCamera() {
     await video.play();
     resizeOverlay();
     setStatus("Camera is live. Show your face to the camera.", true);
+    setRobotMood("Camera feed is live. I am ready to greet the next person.");
     logEvent("Camera started successfully.");
     detectLoop();
   } catch (error) {
     console.error(error);
     setStatus("Camera access failed. Please allow webcam permission.");
+    setRobotMood("I cannot see anyone yet. Camera permission is required.");
     logEvent("Camera access was denied or unavailable.");
   }
 }
@@ -175,6 +195,13 @@ function maybeGreet(label) {
 
   state.lastGreetingAt = now;
   state.lastSpokenLabel = label;
+  setRobotMood(
+    label === "unknown"
+      ? "Hello there. I can see you, but I do not know your name yet."
+      : `Hello, ${label}. Nice to see you again.`,
+    "greeting",
+    label === "unknown" ? "Robo Host" : `${label}'s Greeter`,
+  );
   speakGreeting(label);
   logEvent(label === "unknown" ? "Face detected, but not recognized." : `Recognized ${label}.`);
 }
@@ -218,6 +245,7 @@ async function detectLoop() {
 
   if (!result) {
     setStatus("Looking for a face...");
+    setRobotMood("Scanning the room for a face.");
     return;
   }
 
@@ -231,6 +259,9 @@ async function detectLoop() {
   const confidence = label === "unknown" ? "new face" : label;
   setStatus(`Face detected: ${confidence}`, true);
   drawResult(result, label);
+  if (label === "unknown") {
+    setRobotMood("I can see someone new. Register a face if you want me to remember them.");
+  }
   maybeGreet(label);
 }
 
@@ -238,11 +269,13 @@ async function enrollCurrentFace() {
   const label = personNameInput.value.trim();
   if (!label) {
     setStatus("Type a name before enrolling.");
+    setRobotMood("I need a name before I can remember this face.");
     return;
   }
 
   if (!state.stream) {
     setStatus("Start the camera before enrolling a face.");
+    setRobotMood("Start the camera first so I can capture a face sample.");
     return;
   }
 
@@ -253,6 +286,7 @@ async function enrollCurrentFace() {
 
   if (!result) {
     setStatus("No face detected. Center your face and try again.");
+    setRobotMood("I could not capture a face. Ask the person to face the camera directly.");
     return;
   }
 
@@ -273,6 +307,7 @@ async function enrollCurrentFace() {
   renderFaceList();
   personNameInput.value = "";
   setStatus(`Saved a face sample for ${label}.`, true);
+  setRobotMood(`Enrollment complete. I will remember ${label} next time.`, "greeting");
   logEvent(`Enrolled a new sample for ${label}.`);
 }
 
@@ -283,6 +318,7 @@ function clearFaces() {
   localStorage.removeItem(STORAGE_KEY);
   renderFaceList();
   setStatus("Saved faces were cleared.", true);
+  setRobotMood("Memory cleared. I am ready to learn faces again.");
   logEvent("All enrolled faces were removed.");
 }
 
@@ -297,5 +333,6 @@ restoreFaces();
 loadModels().catch((error) => {
   console.error(error);
   setStatus("Model loading failed. Check your internet connection and refresh.");
+  setRobotMood("My vision models did not load. Refresh after restoring connectivity.");
   logEvent("Face models failed to load.");
 });

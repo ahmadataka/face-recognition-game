@@ -20,15 +20,53 @@
       </section>
 
       <section class="workspace">
-        <div class="camera-card">
-          <div class="video-frame">
-            <video id="video" autoplay muted playsinline></video>
-            <canvas id="overlay"></canvas>
+        <div class="stage-grid">
+          <div class="camera-card">
+            <div class="panel-head">
+              <p class="panel-kicker">Vision Feed</p>
+              <h2>Live Camera</h2>
+            </div>
+
+            <div class="video-frame">
+              <video id="video" autoplay muted playsinline></video>
+              <canvas id="overlay"></canvas>
+            </div>
+
+            <div class="status-bar">
+              <span class="dot" id="statusDot"></span>
+              <span id="statusText">Waiting to load models...</span>
+            </div>
           </div>
 
-          <div class="status-bar">
-            <span class="dot" id="statusDot"></span>
-            <span id="statusText">Waiting to load models...</span>
+          <div class="robot-card">
+            <div class="panel-head">
+              <p class="panel-kicker">Greeter Avatar</p>
+              <h2 id="robotTitle">Robo Host</h2>
+            </div>
+
+            <div class="robot-stage">
+              <div class="robot-character" id="robotCharacter" aria-hidden="true">
+                <div class="robot-antenna"></div>
+                <div class="robot-head">
+                  <div class="robot-eye robot-eye-left"></div>
+                  <div class="robot-eye robot-eye-right"></div>
+                  <div class="robot-mouth"></div>
+                </div>
+                <div class="robot-body">
+                  <div class="robot-core"></div>
+                </div>
+                <div class="robot-arm robot-arm-left"></div>
+                <div class="robot-arm robot-arm-right"></div>
+              </div>
+              <div class="robot-glow"></div>
+            </div>
+
+            <div class="robot-dialogue">
+              <p class="robot-label">Greeter line</p>
+              <p id="robotSpeech">
+                Boot sequence ready. Start the camera so I can welcome people.
+              </p>
+            </div>
           </div>
         </div>
 

@@ -67,7 +67,14 @@ h1 {
   align-items: start;
 }
 
+.stage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
 .camera-card,
+.robot-card,
 .control-card {
   background: var(--panel);
   backdrop-filter: blur(18px);
@@ -78,6 +85,31 @@ h1 {
 
 .camera-card {
   padding: 18px;
+}
+
+.robot-card {
+  padding: 18px 18px 22px;
+}
+
+.panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.panel-kicker {
+  margin: 0;
+  color: var(--accent-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .video-frame {
@@ -96,6 +128,191 @@ canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.robot-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.6), transparent 22%),
+    linear-gradient(180deg, rgba(7, 37, 48, 0.98), rgba(18, 54, 68, 0.96));
+}
+
+.robot-glow {
+  position: absolute;
+  inset: auto 50% 34px;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 60px;
+  border-radius: 999px;
+  background: rgba(97, 226, 255, 0.22);
+  filter: blur(14px);
+}
+
+.robot-character {
+  position: relative;
+  width: 220px;
+  height: 290px;
+  animation: robot-float 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.robot-character.greeting {
+  animation: robot-float 2.2s ease-in-out infinite, robot-wave 1s ease-in-out 3;
+}
+
+.robot-antenna {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 8px;
+  height: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #b5f7ff, #5fd7e4);
+  border-radius: 999px;
+}
+
+.robot-antenna::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ffe47a;
+  box-shadow: 0 0 18px rgba(255, 228, 122, 0.65);
+}
+
+.robot-head {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  width: 150px;
+  height: 118px;
+  transform: translateX(-50%);
+  border-radius: 34px;
+  background: linear-gradient(180deg, #d1f6ff, #89ddea);
+  box-shadow:
+    inset 0 -10px 20px rgba(21, 83, 101, 0.24),
+    0 18px 30px rgba(3, 17, 31, 0.22);
+}
+
+.robot-eye,
+.robot-mouth,
+.robot-body,
+.robot-core,
+.robot-arm {
+  position: absolute;
+}
+
+.robot-eye {
+  top: 42px;
+  width: 20px;
+  height: 28px;
+  border-radius: 999px;
+  background: #0c394f;
+  box-shadow: 0 0 18px rgba(76, 224, 255, 0.55);
+  animation: robot-blink 5s infinite;
+}
+
+.robot-eye-left {
+  left: 42px;
+}
+
+.robot-eye-right {
+  right: 42px;
+}
+
+.robot-mouth {
+  left: 50%;
+  bottom: 24px;
+  width: 54px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #155770;
+  transition: all 180ms ease;
+}
+
+.robot-character.greeting .robot-mouth {
+  width: 64px;
+  height: 20px;
+  background: #1c768f;
+}
+
+.robot-body {
+  left: 50%;
+  bottom: 34px;
+  width: 140px;
+  height: 124px;
+  transform: translateX(-50%);
+  border-radius: 28px;
+  background: linear-gradient(180deg, #b9eff7, #6dc6d1);
+  box-shadow:
+    inset 0 -12px 18px rgba(13, 64, 81, 0.22),
+    0 18px 30px rgba(3, 17, 31, 0.16);
+}
+
+.robot-core {
+  top: 28px;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fdf3a0 0%, #ffb53c 56%, #e47e13 100%);
+  box-shadow: 0 0 28px rgba(255, 204, 100, 0.58);
+}
+
+.robot-arm {
+  top: 150px;
+  width: 28px;
+  height: 102px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #9be5ef, #4aa8b8);
+  transform-origin: top center;
+}
+
+.robot-arm-left {
+  left: 22px;
+  transform: rotate(18deg);
+}
+
+.robot-arm-right {
+  right: 22px;
+  transform: rotate(-18deg);
+}
+
+.robot-character.greeting .robot-arm-right {
+  animation: arm-wave 0.5s ease-in-out 6 alternate;
+}
+
+.robot-dialogue {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid var(--line);
+}
+
+.robot-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.robot-dialogue p:last-child {
+  margin: 0;
+  line-height: 1.5;
 }
 
 .status-bar {
@@ -249,8 +466,55 @@ ul {
   font-style: italic;
 }
 
+@keyframes robot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes robot-blink {
+  0%,
+  46%,
+  50%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  48%,
+  98% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes robot-wave {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes arm-wave {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(-54deg);
+  }
+}
+
 @media (max-width: 920px) {
   .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-grid {
     grid-template-columns: 1fr;
   }
 
